@@ -10,6 +10,6 @@ import java.math.BigDecimal;
 public record CreateOrderItemRequest(
         @NotBlank String sku,
         @Positive int quantity,
-        @NotNull @DecimalMin(value = "0.0", inclusive = true) BigDecimal unitPrice
+        @NotNull @DecimalMin(value = "0.0", inclusive = false, message = "Unit price must be positive") BigDecimal unitPrice
 ) {
 }
